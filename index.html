@@ -373,7 +373,7 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
       <h2 style="font-size:15px;margin:0">Personagens</h2>
       <div class="libtabs"><button id="libTabScene" class="on">Desta cena</button><button id="libTabLib">Biblioteca</button></div>
-      <div id="libSceneBtns" style="display:flex;gap:6px"><button id="btnNewCharLib">+ Novo personagem</button><button id="btnLibSaveAll" title="Guarda na biblioteca todos os personagens desta cena">Salvar todos na biblioteca</button></div>
+      <div id="libSceneBtns" style="display:flex;gap:6px"><button id="btnNewCharLib">+ Novo personagem</button><button id="btnMouthTpl" title="Cria um objeto preset de boca com poses por sílaba (m, f, l, ch, a, e, i, o, u)">+ Template de boca</button><button id="btnLibSaveAll" title="Guarda na biblioteca todos os personagens desta cena">Salvar todos na biblioteca</button></div>
     </div>
     <div id="libCards" class="cards"></div>
     <div id="libBrowser" hidden></div>
@@ -387,7 +387,7 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
       <div class="sec">Nome</div>
       <input type="text" id="eName">
       <div class="sec">Partes do corpo</div>
-      <div class="btns" style="margin-top:0"><button id="btnAddPart">+ Adicionar parte (imagem)</button><button id="btnPickObj" title="Colocar neste personagem um objeto preset salvo (ex.: boca com todas as poses)">📦 Objeto preset…</button></div>
+      <div class="btns" style="margin-top:0"><button id="btnAddPart">+ Adicionar parte (imagem)</button><button id="btnAddShape" title="Cria uma parte com forma geométrica, de cor ajustável, em vez de imagem">+ Adicionar forma</button><button id="btnPickObj" title="Colocar neste personagem um objeto preset salvo (ex.: boca com todas as poses)">📦 Objeto preset…</button></div>
       <input type="file" id="filePart" accept="image/*" hidden>
       <input type="file" id="filePose" accept="image/*" hidden>
       <div id="eTree" style="margin-top:8px"></div>
@@ -616,6 +616,7 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
       <li><b>Trecho</b>: escolha o intervalo entre keyframes que quer editar.</li>
       <li><b>Aplicar a todos os atributos</b> (marcado por padrão): a curva vale também para os outros atributos do trecho (X, Y etc.), para o movimento ficar uniforme.</li>
       <li><b>Loop</b>: soma uma onda senoidal ao trecho, com Ciclos e Amplitude.</li>
+      <li><b>Baseada em áudio</b> (em "Tipo de curva"): sem curva desenhada. O valor segue o volume de um áudio da linha do tempo durante o trecho: perto do início quando o áudio está no volume mínimo dele e perto do fim quando está no máximo. Escolha o áudio, ajuste a Suavização e use Recalcular se mover o áudio ou as keyframes.</li>
     </ul>
 
     <h2>Luzes (rim light)</h2>
@@ -636,6 +637,7 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
       <li><b>Tile</b>: repete a imagem (Repetir X / Repetir Y). Posição X/Y e Escala movem e dimensionam o tile. <b>Preencher a câmera</b>: a imagem cobre o enquadramento da câmera. Com os <b>dois ligados</b>, cada tile ganha o tamanho que preenche a câmera e a imagem continua repetindo: a rolagem automática e o parallax dão a volta sem deixar buracos. Escala % aumenta ou diminui esse tile.</li>
       <li><b>Fora da câmera</b>: o fundo (cor e imagem) é desenhado só dentro do quadro roxo da câmera. Nada dele aparece fora, nem no palco, nem na prévia e nem no vídeo.</li>
       <li><b>Posição e Escala</b> sem keyframes valem o tempo todo. Com ◆ Keyframe (ou depois de criar uma), digitar um valor cria keyframe no tempo atual e o fundo anima, com curvas. <b>Ctrl+arrastar</b> no palco move o fundo selecionado.</li>
+      <li><b>Ancorar na posição inicial</b> (com Preencher a câmera ligado e Tile desligado): a imagem preenche a câmera como ela estava no início, mas fica no cenário em vez de colada na câmera, então o Parallax funciona. Use Reancorar para pegar de novo o enquadramento do tempo 0.</li>
       <li><b>Parallax</b> (X e Y): 0% = o fundo fica parado no cenário (anda junto com os personagens quando a câmera se move); 100% = grudado na câmera (não se mexe na tela). Valores intermediários, como 30% numa camada e 80% em outra, dão profundidade.</li>
       <li><b>Rolagem automática</b> (px/s): o tile desliza sozinho, útil para céu, chão e cenários em movimento contínuo.</li>
       <li>Cortar (B) e Excluir funcionam no bloco de fundo. O fundo é salvo no projeto e aparece na exportação.</li>
@@ -657,6 +659,7 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
     <p>Na aba Personagens, "+ Novo personagem" pede um nome e abre o editor. Em cada card: Editar, + Cena, Duplicar e Excluir.</p>
     <ul>
       <li><b>+ Adicionar parte (imagem)</b>: cada parte é uma imagem (cabeça, braço etc.). A nova parte se prende à parte selecionada, ou à raiz do personagem se nenhuma estiver selecionada.</li>
+      <li><b>+ Adicionar forma</b>: em vez de uma imagem, cria uma parte geométrica (retângulo, arredondado, elipse, triângulo, losango, hexágono ou estrela). Na seção "Forma" das propriedades você troca o tipo, a <b>cor</b> e o tamanho a qualquer momento.</li>
       <li><b>📦 Salvar como objeto preset</b> (propriedades da parte) e <b>📦 Objeto preset…</b> (ao lado de "+ Adicionar parte"): guardam e reutilizam uma parte inteira, com poses e partes filhas, em qualquer personagem. Detalhes na seção "Objetos preset" abaixo.</li>
       <li><b>Lista de partes</b>: mostra a hierarquia (↳ = filho). Clique numa parte para selecioná-la.</li>
       <li><b>Mover</b>: arrasta a parte. <b>Definir pivô</b>: clique na imagem para trocar o ponto de giro sem a imagem sair do lugar. <b>Girar</b>: gira em torno da junta. <b>Centralizar</b>: volta a vista ao centro.</li>
@@ -865,7 +868,29 @@ body.film-mode #tabScene,body.film-mode #tabLib,body.film-mode #tabPresets,body.
     </div>
     <label style="display:flex;gap:6px;align-items:flex-start;color:var(--muted)"><input type="checkbox" id="pbOk" style="margin-top:2px"><span>As imagens e os áudios são meus (ou tenho permissão) e aceito que qualquer pessoa baixe, abra e use este projeto.</span></label>
     <div id="pbErr" class="err"></div>
-    <div class="btns" style="align-items:center"><button id="pbGo" class="on">Publicar</button><span class="muted">Limite: 8 MB</span></div>
+    <div class="btns" style="align-items:center"><button id="pbGo" class="on">Publicar</button><span class="muted">Limite: 32 MB · só arquivos .omotion</span></div>
+  </div>
+</div>
+
+<div id="cmPick" class="modal" hidden>
+  <div class="mbox" style="width:min(420px,94vw)">
+    <div class="mhead"><b id="cpTitle">Projeto</b><button id="cpCancel">Fechar ✕</button></div>
+    <p class="muted" style="margin:6px 0 12px">O que você quer fazer com este projeto?</p>
+    <div class="btns" style="flex-direction:column;align-items:stretch;gap:8px">
+      <button id="cpWatch" class="on">▶ Assistir a animação</button>
+      <button id="cpEdit">✎ Abrir no editor</button>
+    </div>
+  </div>
+</div>
+
+<div id="cmWatch" class="modal" hidden>
+  <div class="mbox" style="width:min(960px,96vw);max-height:96vh">
+    <div class="mhead"><b id="cwTitle">Projeto</b><button id="cwClose">Fechar ✕</button></div>
+    <div style="position:relative;height:min(62vh,560px);background:#0c0d11;border-radius:8px;overflow:hidden">
+      <canvas id="cwCanvas" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"></canvas>
+      <div id="cwMsg" class="muted" style="position:absolute;left:10px;bottom:8px"></div>
+    </div>
+    <div class="btns" style="align-items:center;margin-top:8px"><button id="cwPlay" class="on">▶</button><span id="cwTime" class="muted"></span></div>
   </div>
 </div>
 
@@ -992,7 +1017,7 @@ function computeMats(ch, tr = null, lt = 0) {
     const par = p.parent ? byId.get(p.parent) : null;
     const P = (par && depth < 64) ? get(par, depth + 1).M : IDM;
     const q = poseAt(tr, p, lt);
-    const local = mulM(transM(q.x, q.y), mulM(rotM(q.rot), mulM(scaleM(q.sx, q.sy), transM(-p.pivotX, -p.pivotY))));
+    const local = mulM(transM(q.x, q.y), mulM(rotM(q.rot), mulM(scaleM(q.sx * (p.flipX ? -1 : 1), q.sy * (p.flipY ? -1 : 1)), transM(-p.pivotX, -p.pivotY))));
     const M = mulM(P, local);
     // pose: a imagem mostrada neste instante (no editor, a pose que você está vendo)
     const im = poseImg(p, tr ? poseEventAt(tr, p, lt) : editPoseOf(p));
@@ -1076,6 +1101,12 @@ function easeBase(e, u) {
   if (m === 'wiggle') {
     const env = Math.min(1, u * 8, (1 - u) * 8);
     return u + (e.a === undefined ? 0.25 : e.a) * env * wigNoise(u * (e.n === undefined ? 14 : e.n), e.s === undefined ? 7 : e.s);
+  }
+  if (m === 'audio') { // curva baseada no volume de um áudio (env já calculado: 0 = volume mínimo, 1 = máximo)
+    const V = e.env;
+    if (!V || V.length < 2) return u;
+    const x = clamp(u, 0, 1) * (V.length - 1), i = Math.min(V.length - 2, Math.floor(x));
+    return V[i] + (V[i + 1] - V[i]) * (x - i);
   }
   return e.p ? bezierY(e.p, u) : u;
 }
@@ -1508,6 +1539,15 @@ function drawBg(ctx, tr, lt, bb, cam) {
         ctx.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
       }
       ctx.restore();
+    } else if (fillOn && tr.anchorOn) {
+      // preenche a câmera, mas ancorado no enquadramento inicial: a câmera se move sobre ele e o parallax funciona
+      const A = tr.anchor || cam;
+      const kA = Math.max(sceneVp.W / A.zoom / iw, sceneVp.H / A.zoom / ih) * s;
+      ctx.save();
+      ctx.translate(A.x + (cam.x - A.x) * (tr.parX || 0), A.y + (cam.y - A.y) * (tr.parY || 0));
+      ctx.rotate(A.rot);
+      ctx.drawImage(img, q.x + sx - iw * kA / 2, q.y + sy - ih * kA / 2, iw * kA, ih * kA);
+      ctx.restore();
     } else if (fillOn) {
       // cobre o enquadramento da câmera (acompanha a câmera, inclusive a rotação)
       ctx.save();
@@ -1573,6 +1613,7 @@ function renderBgProps(tr) {
     <div class="sec">Imagem</div>
     <div class="btns" style="margin-top:0"><button id="bgPick">${tr.img ? 'Trocar imagem' : 'Escolher imagem'}</button><button id="bgNoImg" class="danger" ${tr.img ? '' : 'disabled'}>Remover imagem</button></div>
     <div class="row"><label class="lb"><input type="checkbox" id="bgTile" ${bgTile(tr) ? 'checked' : ''}> Tile (repetir)</label><label class="lb"><input type="checkbox" id="bgFill" ${bgFill(tr) ? 'checked' : ''}> Preencher a câmera</label></div>
+    <div class="row" id="bgAnchorRow"><label class="lb" title="O fundo preenche a câmera como ela estava no início, mas fica parado no cenário (ou segue o parallax) em vez de colado na câmera"><input type="checkbox" id="bgAnchor" ${tr.anchorOn ? 'checked' : ''}> Ancorar na posição inicial</label><button id="bgReanchor" title="Usa o enquadramento da câmera no tempo 0 como ponto de ancoragem">Reancorar</button></div>
     <div class="row" id="bgRepRow"><label class="lb"><input type="checkbox" id="bgRepX" ${tr.repX !== false ? 'checked' : ''}> Repetir X</label><label class="lb"><input type="checkbox" id="bgRepY" ${tr.repY !== false ? 'checked' : ''}> Repetir Y</label></div>
     <div class="sec">Posição (Ctrl+arrastar no palco)</div>
     <div class="row"><label class="lb" style="width:84px">X</label><input type="number" id="bgX" step="1"><label class="lb">Y</label><input type="number" id="bgY" step="1"></div>
@@ -1605,6 +1646,9 @@ function renderBgProps(tr) {
   $('#bgPick').onclick = () => { bgPickTarget = tr.id; $('#fileBg').click(); };
   $('#bgNoImg').onclick = () => { tr.img = null; tr.src = null; tr._pat = null; refreshAll(); };
   $('#bgTile').onchange = e => { tr.tile = e.target.checked; tr.fill = bgFill(tr); syncBgInputs(false); redrawAll(); };
+  const anchorNow = () => { const c = camPoseAt(0); tr.anchor = { x: c.x, y: c.y, zoom: c.zoom, rot: c.rot }; };
+  $('#bgAnchor').onchange = e => { tr.anchorOn = e.target.checked; if (tr.anchorOn) anchorNow(); redrawAll(); };
+  $('#bgReanchor').onclick = () => { anchorNow(); tr.anchorOn = true; $('#bgAnchor').checked = true; redrawAll(); };
   $('#bgFill').onchange = e => { tr.fill = e.target.checked; tr.tile = bgTile(tr); syncBgInputs(false); redrawAll(); };
   $('#bgRepX').onchange = e => { tr.repX = e.target.checked; redrawAll(); };
   $('#bgRepY').onchange = e => { tr.repY = e.target.checked; redrawAll(); };
@@ -1644,6 +1688,7 @@ function syncBgInputs(force) {
   set('bgScrX', rnd(tr.scrollX || 0)); set('bgScrY', rnd(tr.scrollY || 0));
   const del = $('#bgDelKey'); if (del) del.disabled = !bgHasKeyAt(tr);
   const rr = $('#bgRepRow'); if (rr) rr.style.display = bgTile(tr) ? '' : 'none';
+  const ar = $('#bgAnchorRow'); if (ar) ar.style.display = bgFill(tr) && !bgTile(tr) ? '' : 'none';
 }
 
 /* ===== PALCO (cena) ===== */
@@ -2372,7 +2417,7 @@ function sceneMove(w, e, d) {
 }
 
 // Painel da parte selecionada no palco
-function renderScenePartProps() {
+function renderScenePartPropsBase() {
   const box = $('#sPartBox');
   if (!box) return;
   const cur = curScenePart();
@@ -2707,7 +2752,7 @@ function editMove(w, e, d) {
 function setPivot(p, nx, ny) {
   const dx = nx - p.pivotX, dy = ny - p.pivotY;
   const c = Math.cos(p.rot), s = Math.sin(p.rot);
-  const vx = p.sx * dx, vy = p.sy * dy;
+  const vx = p.sx * (p.flipX ? -1 : 1) * dx, vy = p.sy * (p.flipY ? -1 : 1) * dy;
   p.x += c * vx - s * vy;
   p.y += s * vx + c * vy;
   p.pivotX = nx; p.pivotY = ny;
@@ -2775,6 +2820,65 @@ function renderEditor() {
   renderEditProps();
   editVp.draw();
 }
+/* ===== Formas geométricas como partes (alternativa à imagem) ===== */
+const SHAPE_TYPES = [['rect', 'Retângulo'], ['round', 'Retângulo arredondado'], ['ellipse', 'Elipse / círculo'], ['tri', 'Triângulo'], ['diamond', 'Losango'], ['hex', 'Hexágono'], ['star', 'Estrela']];
+// A forma vira um canvas com naturalWidth/naturalHeight, então o resto do programa o trata como uma imagem
+function shapeCanvas(sh) {
+  const w = clamp(Math.round(sh.w) || 200, 4, 2000), h = clamp(Math.round(sh.h) || 200, 4, 2000);
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h; cv.naturalWidth = w; cv.naturalHeight = h;
+  const g = cv.getContext('2d');
+  g.fillStyle = sh.color || '#4f8bff';
+  g.beginPath();
+  const poly = pts => pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+  if (sh.type === 'round') g.roundRect(0, 0, w, h, Math.min(w, h) * 0.22);
+  else if (sh.type === 'ellipse') g.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+  else if (sh.type === 'tri') poly([[w / 2, 0], [w, h], [0, h]]);
+  else if (sh.type === 'diamond') poly([[w / 2, 0], [w, h / 2], [w / 2, h], [0, h / 2]]);
+  else if (sh.type === 'hex') poly([[w * 0.25, 0], [w * 0.75, 0], [w, h / 2], [w * 0.75, h], [w * 0.25, h], [0, h / 2]]);
+  else if (sh.type === 'star') { const pts = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.2 : 0.5, a = -Math.PI / 2 + i * Math.PI / 5; pts.push([w / 2 + Math.cos(a) * r * w, h / 2 + Math.sin(a) * r * h]); } poly(pts); }
+  else g.rect(0, 0, w, h);
+  g.closePath(); g.fill();
+  return cv;
+}
+function addShapePart() {
+  const ch = editChar();
+  if (!ch) return;
+  const parent = ch.parts.find(q => q.id === ui.selPart) || null;
+  const z = ch.parts.reduce((m, p) => Math.max(m, p.z), -1) + 1;
+  const shape = { type: 'rect', color: '#4f8bff', w: 200, h: 200 };
+  const img = shapeCanvas(shape);
+  const p = {
+    id: uid(), name: 'Forma', img, shape,
+    parent: parent ? parent.id : null,
+    x: parent ? parent.img.naturalWidth / 2 : 0, y: parent ? parent.img.naturalHeight / 2 : 0,
+    pivotX: shape.w / 2, pivotY: shape.h / 2, rot: 0, sx: 1, sy: 1, z, minRot: -360, maxRot: 360,
+  };
+  ch.parts.push(p);
+  ui.selPart = p.id;
+  renderEditor();
+}
+function renderShapeBox(p) {
+  const box = $('#ePShapeBox');
+  if (!box || !p.shape) { if (box) box.innerHTML = ''; return; }
+  const sh = p.shape;
+  box.innerHTML = `<div class="sec">Forma</div>
+    <div class="row"><label class="lb" style="width:70px">Tipo</label><select id="shType" style="flex:1">${SHAPE_TYPES.map(([v, n]) => `<option value="${v}"${v === sh.type ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="row"><label class="lb" style="width:70px">Cor</label><input type="color" id="shColor" value="${esc(sh.color)}" style="width:52px;height:28px;padding:0;cursor:pointer"></div>
+    <div class="row"><label class="lb" style="width:70px">Largura</label><input type="number" id="shW" min="4" max="2000" step="10" value="${Math.round(sh.w)}"><label class="lb">Altura</label><input type="number" id="shH" min="4" max="2000" step="10" value="${Math.round(sh.h)}"></div>`;
+  const apply = (patch, keepPivot) => {
+    const old = p.shape;
+    p.shape = { ...old, ...patch };
+    p.img = shapeCanvas(p.shape);   // canvas novo: cópias e o desfazer continuam com a cor antiga
+    if (keepPivot && (patch.w || patch.h)) { p.pivotX *= p.shape.w / old.w; p.pivotY *= p.shape.h / old.h; }
+    syncEditInputs(true); editVp.draw();
+  };
+  $('#shType').onchange = e => apply({ type: e.target.value });
+  $('#shColor').addEventListener('input', e => apply({ color: e.target.value }));
+  $('#shW').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v >= 4) apply({ w: v }, true); });
+  $('#shH').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v >= 4) apply({ h: v }, true); });
+}
+$('#btnAddShape').onclick = addShapePart;
 function renderEditTree() {
   const box = $('#eTree');
   box.innerHTML = '';
@@ -2978,6 +3082,7 @@ function renderEditProps() {
   box.innerHTML = `
     <div class="row"><label class="lb">Nome</label><input type="text" id="ePName" value="${esc(p.name)}"></div>
     <div class="row"><label class="lb">Pai</label><select id="ePParent" style="flex:1">${opts}</select></div>
+    <div id="ePShapeBox"></div>
     <div class="sec">Junta</div>
     <div class="hint">Onde esta parte se prende ao pai (coordenadas da imagem do pai).</div>
     <div class="row"><label class="lb">X</label><input type="number" id="ePX" step="1"><label class="lb">Y</label><input type="number" id="ePY" step="1"></div>
@@ -2992,7 +3097,7 @@ function renderEditProps() {
     <div class="row"><label class="lb" style="width:84px">Geral (X e Y)</label><input type="range" id="ePSizeAll" min="10" max="300" step="1" style="flex:1"><span id="ePSizeAllV" class="muted" style="width:46px;text-align:right">100%</span></div>
     <div class="row"><label class="lb" style="width:84px">Só X (largura)</label><input type="range" id="ePSizeX" min="10" max="300" step="1" style="flex:1"><span id="ePSizeXV" class="muted" style="width:46px;text-align:right">100%</span></div>
     <div class="row"><label class="lb" style="width:84px">Só Y (altura)</label><input type="range" id="ePSizeY" min="10" max="300" step="1" style="flex:1"><span id="ePSizeYV" class="muted" style="width:46px;text-align:right">100%</span></div>
-    <div class="btns" style="margin-top:4px"><button id="ePSize100">Tamanho original</button></div>
+    <div class="btns" style="margin-top:4px"><button id="ePSize100">Tamanho original</button><button id="ePFlipX" title="Espelha a parte (e as partes presas a ela) na horizontal, em torno do pivô">↔ Inverter horizontal</button><button id="ePFlipY" title="Espelha a parte (e as partes presas a ela) na vertical, em torno do pivô">↕ Inverter vertical</button></div>
     <div class="hint">O quadradinho amarelo no canto da parte também redimensiona, mantendo a proporção. O pivô não sai do lugar.</div>
     <div id="ePoseBox"></div>
     <div class="btns">
@@ -3017,6 +3122,10 @@ function renderEditProps() {
   bindRange('ePSizeAll', v => { p.sx = Math.max(0.05, v / 100); p.sy = p.sx; });
   bindRange('ePSizeX', v => p.sx = Math.max(0.05, v / 100));
   bindRange('ePSizeY', v => p.sy = Math.max(0.05, v / 100));
+  const paintFlip = () => { $('#ePFlipX').classList.toggle('on', !!p.flipX); $('#ePFlipY').classList.toggle('on', !!p.flipY); };
+  $('#ePFlipX').onclick = () => { p.flipX = !p.flipX; paintFlip(); editVp.draw(); };
+  $('#ePFlipY').onclick = () => { p.flipY = !p.flipY; paintFlip(); editVp.draw(); };
+  paintFlip();
   $('#ePSize100').onclick = () => { p.sx = 1; p.sy = 1; syncEditInputs(true); editVp.draw(); };
   $('#ePivCenter').onclick = () => { setPivot(p, p.img.naturalWidth / 2, p.img.naturalHeight / 2); syncEditInputs(true); editVp.draw(); };
   $('#ePUp').onclick = () => swapZ(ch, p, 1);
@@ -3024,6 +3133,7 @@ function renderEditProps() {
   $('#ePDel').onclick = () => { if (confirm('Excluir esta parte e as partes que dependem dela?')) deletePart(ch, p.id); };
   $('#ePSaveObj').onclick = () => objSaveFromPart(ch, p);
   renderPoseBox(p);
+  renderShapeBox(p);
   syncEditInputs(true);
 }
 function bindNum(id, fn) {
@@ -3387,6 +3497,11 @@ function renderSceneProps() {
       <div class="row"><label class="lb" style="width:84px">Fade in (s)</label><input type="number" id="aFi" step="0.1" min="0" value="${round2(tr.fadeIn || 0)}"></div>
       <div class="row"><label class="lb" style="width:84px">Fade out (s)</label><input type="number" id="aFo" step="0.1" min="0" value="${round2(tr.fadeOut || 0)}"></div>
       <p class="hint">O volume sobe do zero no começo do bloco e desce a zero no fim. Vale na reprodução e na exportação.</p>
+      <div class="sec">Separar vocal e instrumental</div>
+      <div class="row"><label class="lb" style="width:84px">Força do vocal</label><input type="range" id="sepAmt" min="0" max="100" value="100" style="flex:1"><span id="sepAmtV" class="muted" style="width:40px">100%</span></div>
+      <div class="btns"><button id="sepGo" class="on" title="Cria duas faixas: o vocal e o instrumental (somados dão a faixa original)">Separar em 2 faixas</button></div>
+      <p class="hint">Usa o centro do estéreo e separa a voz (sons contínuos) da bateria (sons curtos). Melhora bastante, mas não é perfeito: instrumentos no centro podem ir para o vocal. Em áudio mono é menos preciso. As duas faixas somadas dão o áudio original.</p>
+      <div id="sepMsg" class="hint" style="min-height:1.2em"></div>
       <div class="btns"><button id="aStudio">Abrir no Estúdio</button> <button id="sRemove" class="danger">Tirar da linha do tempo</button></div>`;
     bindSceneNum('sStart', v => tr.start = Math.max(0, v));
     $('#aFi').addEventListener('input', e => { const v = parseFloat(e.target.value); if (!isNaN(v)) { tr.fadeIn = clamp(v, 0, tr.buffer.duration); redrawAll(); } });
@@ -3409,6 +3524,8 @@ function renderSceneProps() {
     renderVolPanel(tr);
     $('#sRemove').onclick = () => removeTrack(tr.id);
     $('#aStudio').onclick = () => openInStudio(tr);
+    $('#sepAmt').oninput = e => { $('#sepAmtV').textContent = e.target.value + '%'; };
+    $('#sepGo').onclick = () => sepRun(tr);
     syncSceneInputs(true);
   }
 }
@@ -3699,14 +3816,18 @@ function drawTimeline() {
     // marca de corte: onde o bloco selecionado será cortado (tecla B)
     if (tr.id === ui.selTrack && tr.kind !== 'cam' && tr.kind !== 'preset') {
       const cut = project.t - tr.start;
-      if (cut > 0.02 && cut < trLen(tr) - 0.02) {
+      const edge = Math.max(0.02, 8 / pps); // perto demais da borda o corte não faz sentido: some a marca
+      if (cut > edge && cut < trLen(tr) - edge) {
         const cx = project.t * pps;
         ctx.save();
         ctx.strokeStyle = '#fff'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(cx, y - 2); ctx.lineTo(cx, y + bh + 2); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = '#f5c542'; ctx.font = '11px system-ui, sans-serif';
-        ctx.fillText('✂ B', cx + 4, y + bh - 4);
+        const lw = ctx.measureText('✂ B').width;
+        const inside = cx + 4 + lw <= x + bw - 2; // o texto fica sempre dentro do bloco, no alto (longe das keyframes e trocas)
+        ctx.textAlign = inside ? 'left' : 'right';
+        ctx.fillText('✂ B', inside ? cx + 4 : cx - 4, y + 26);
         ctx.restore();
       }
     }
@@ -3731,7 +3852,8 @@ function drawTimeline() {
   drawRuler(w);
 }
 // Régua de tempo: fica fixa no topo e não sai da tela ao rolar as camadas
-function drawRuler(w) {
+function drawRuler(w0) {
+  const w = w0 + 80; // folga: a barra de rolagem vertical das faixas tira largura delas, e a régua precisa poder rolar tanto quanto elas
   const pps = ui.pps, dpr = window.devicePixelRatio || 1;
   if (rulerCv.width !== Math.round(w * dpr)) {
     rulerCv.style.width = w + 'px';
@@ -3757,6 +3879,8 @@ function drawRuler(w) {
   ctx.fillStyle = '#f5c542';
   ctx.fillRect(px - 0.5, 0, 1.5, RULER);
   ctx.beginPath(); ctx.moveTo(px - 6, 0); ctx.lineTo(px + 6, 0); ctx.lineTo(px, 10); ctx.closePath(); ctx.fill();
+  const sc = $('#tlScroll'), rw = $('#tlRulerWrap');
+  if (rw.scrollLeft !== sc.scrollLeft) rw.scrollLeft = sc.scrollLeft;
 }
 function drawWave(ctx, tr, x, y, bw, bh) {
   const pk = tr.peaks, mid = y + bh / 2;
@@ -4839,7 +4963,7 @@ function cloneTrackBlock(tr) {
       color: tr.color, useColor: tr.useColor, opacity: tr.opacity,
       img: tr.img, src: tr.src, tile: tr.tile, fill: tr.fill, mode: tr.mode,
       repX: tr.repX, repY: tr.repY, tx: tr.tx, ty: tr.ty, sx: tr.sx, sy: tr.sy,
-      scrollX: tr.scrollX, scrollY: tr.scrollY, sOffX: tr.sOffX, sOffY: tr.sOffY,
+      scrollX: tr.scrollX, scrollY: tr.scrollY, sOffX: tr.sOffX, sOffY: tr.sOffY, anchorOn: tr.anchorOn, anchor: tr.anchor ? { ...tr.anchor } : tr.anchor,
       parX: tr.parX, parY: tr.parY, base: tr.base ? { ...tr.base } : tr.base,
       keys: cloneJSON(tr.keys || {}),
     };
@@ -4933,9 +5057,45 @@ document.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
   if (e.code === 'KeyZ') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
   else if (e.code === 'KeyY') { e.preventDefault(); redo(); }
-  else if (e.code === 'KeyC') { e.preventDefault(); copySel(); }
-  else if (e.code === 'KeyV') { e.preventDefault(); pasteSel(); }
+  else if (e.code === 'KeyC') { e.preventDefault(); if (ui.view === 'edit') copyPart(); else copySel(); }
+  else if (e.code === 'KeyV') { e.preventDefault(); if (ui.view === 'edit') pastePart(); else pasteSel(); }
 });
+
+/* ===== Copiar / colar partes no criador de personagem ===== */
+let PCLIP = null;
+function copyPart() {
+  const ch = editChar(), p = ch && ch.parts.find(q => q.id === ui.selPart);
+  if (!p) { if (typeof libToast === 'function') libToast('Selecione uma parte para copiar'); return; }
+  const ids = new Set([p.id]);
+  let grew = true;
+  while (grew) { grew = false; for (const q of ch.parts) if (q.parent && ids.has(q.parent) && !ids.has(q.id)) { ids.add(q.id); grew = true; } }
+  PCLIP = { root: p.id, parent: p.parent, parts: ch.parts.filter(q => ids.has(q.id)).map(q => ({ ...q, shape: q.shape ? { ...q.shape } : undefined, poses: (q.poses || []).map(o => ({ ...o })) })) };
+  if (typeof libToast === 'function') libToast('"' + p.name + '"' + (ids.size > 1 ? ' + ' + (ids.size - 1) + ' filha(s)' : '') + ' copiada · Ctrl+V cola');
+}
+function pastePart() {
+  const ch = editChar();
+  if (!ch) return;
+  if (!PCLIP) { if (typeof libToast === 'function') libToast('Nada copiado (Ctrl+C numa parte)'); return; }
+  const map = new Map(PCLIP.parts.map(q => [q.id, uid()]));
+  const zBase = ch.parts.reduce((m, q) => Math.max(m, q.z), -1) + 1;
+  const zMin = Math.min(...PCLIP.parts.map(q => q.z));
+  const keepPar = PCLIP.parent && ch.parts.some(q => q.id === PCLIP.parent) ? PCLIP.parent : null;
+  let newRoot = null;
+  for (const q of PCLIP.parts) {
+    const isRoot = q.id === PCLIP.root;
+    const np = {
+      ...q, id: map.get(q.id), z: zBase + (q.z - zMin),
+      shape: q.shape ? { ...q.shape } : undefined,
+      poses: (q.poses || []).map(o => ({ ...o, id: uid() })),
+      parent: isRoot ? keepPar : (map.get(q.parent) || null),
+      img: q.shape ? shapeCanvas(q.shape) : q.img,
+    };
+    if (isRoot) { np.name = q.name + ' cópia'; np.x += 20; np.y += 20; newRoot = np.id; }
+    ch.parts.push(np);
+  }
+  ui.selPart = newRoot;
+  renderEditor();
+}
 
 /* ===== Abas e atualização geral ===== */
 function switchView(v) {
@@ -5193,8 +5353,8 @@ async function serializeProject(enc) {
       id: c.id, name: c.name, libId: c.libId || null,
       parts: c.parts.map(p => ({
         id: p.id, name: p.name, parent: p.parent, x: p.x, y: p.y,
-        pivotX: p.pivotX, pivotY: p.pivotY, rot: p.rot, sx: p.sx, sy: p.sy,
-        z: p.z, minRot: p.minRot, maxRot: p.maxRot, ...IMGF(p.img),
+        pivotX: p.pivotX, pivotY: p.pivotY, rot: p.rot, sx: p.sx, sy: p.sy, flipX: p.flipX || undefined, flipY: p.flipY || undefined,
+        z: p.z, minRot: p.minRot, maxRot: p.maxRot, shape: p.shape || undefined, ...IMGF(p.img),
         poses: (p.poses || []).map(q => ({ id: q.id, name: q.name, ox: q.ox || 0, oy: q.oy || 0, sx: q.sx === undefined ? 1 : q.sx, sy: q.sy === undefined ? 1 : q.sy, ...IMGF(q.img) })),
       })),
     })),
@@ -5206,7 +5366,7 @@ async function serializeProject(enc) {
         blend: tr.blend || 'lighter', base: tr.base || {}, keys: tr.keys || {} };
       if (tr.kind === 'bg') return { id: tr.id, kind: 'bg', name: tr.name, start: tr.start, dur: tr.dur, color: tr.color, useColor: tr.useColor, opacity: tr.opacity,
         mode: tr.mode, tile: bgTile(tr), fill: bgFill(tr), repX: tr.repX, repY: tr.repY, parX: tr.parX || 0, parY: tr.parY || 0, scrollX: tr.scrollX || 0, scrollY: tr.scrollY || 0,
-        sOffX: tr.sOffX || 0, sOffY: tr.sOffY || 0, base: tr.base || {}, keys: tr.keys || {}, src: tr.src || null };
+        sOffX: tr.sOffX || 0, sOffY: tr.sOffY || 0, anchorOn: !!tr.anchorOn, anchor: tr.anchor || null, base: tr.base || {}, keys: tr.keys || {}, src: tr.src || null };
       return { id: tr.id, kind: 'char', charId: tr.charId, name: tr.name, start: tr.start, dur: tr.dur,
         x: tr.x, y: tr.y, scale: tr.scale, flip: tr.flip, par: !!tr.par, parX: tr.parX === undefined ? 0.5 : tr.parX, parY: tr.parY === undefined ? 0 : tr.parY, keys: tr.keys || {}, presetApps: tr.presetApps || [], swaps: tr.swaps || {},
         lane: tr.lane || null, trans: tr.trans || null };
@@ -5254,7 +5414,7 @@ async function deserializeProject(data) {
       const pz = [];
       for (const q of (poses || [])) { const { src: qs, ...qrest } = q; pz.push({ ...qrest, img: await loadImg(qs) }); }
       if (rest.minRot === -180 && rest.maxRot === 180) { rest.minRot = -360; rest.maxRot = 360; }
-      parts.push({ ...rest, img: await loadImg(src), poses: pz });
+      parts.push({ ...rest, img: rest.shape ? shapeCanvas(rest.shape) : await loadImg(src), poses: pz });
     }
     chars.push({ id: c.id, name: c.name, parts, ...(c.libId ? { libId: c.libId } : {}) });
   }
@@ -6344,6 +6504,7 @@ const CM_TYPES = [
   ['Mola', { mode: 'elastic', n: 4, d: 3 }],
   ['Tremida', { mode: 'wiggle', n: 14, a: 0.25, s: 7 }],
   ['Livre: ir e voltar', { mode: 'free', pts: [[0, 0], [0.5, 1], [1, 0]], smooth: true }],
+  ['Baseada em áudio', { mode: 'audio', env: Array.from({ length: 60 }, (_, i) => Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.23 + 1))) }],
   ['Livre: vai-vem', { mode: 'free', pts: [[0, 0], [0.2, 1], [0.4, 0], [0.6, 1], [0.8, 0], [1, 1]], smooth: true }],
 ];
 const CM_DEF = { cyclic: { n: 5, style: 'saw' }, bounce: { n: 3, c: 0.5, dir: 'in' }, elastic: { n: 4, d: 3 }, wiggle: { n: 14, a: 0.25, s: 7 }, free: { pts: [[0, 0], [0.5, 1], [1, 0]], smooth: true } };
@@ -6433,6 +6594,7 @@ function drawTypeThumbs() {
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '9px system-ui, sans-serif';
     ctx.fillText(name, 4, H - 3);
     c.onclick = () => {
+      if (def.mode === 'audio') { cmAudioApply(); return; }
       const patch = JSON.parse(JSON.stringify(def));
       const have = cmEase();
       if (def.mode === 'bezier') delete patch.p; // mantém a forma atual
@@ -6443,6 +6605,51 @@ function drawTypeThumbs() {
   }
 }
 // Parâmetros do tipo de curva escolhido
+// Envelope de volume do áudio: RMS a 100 Hz, normalizado entre o mínimo e o máximo do próprio áudio
+const AUD_ENV = new WeakMap();
+function audioEnvelope(buf) {
+  let r = AUD_ENV.get(buf);
+  if (r) return r;
+  const sr = buf.sampleRate, n = buf.length, nc = buf.numberOfChannels, hop = Math.max(1, Math.round(sr / 100)), win = hop * 2;
+  const chs = []; for (let c = 0; c < nc; c++) chs.push(buf.getChannelData(c));
+  const N = Math.max(1, Math.ceil(n / hop)), v = new Float32Array(N);
+  let mn = Infinity, mx = -Infinity;
+  for (let k = 0; k < N; k++) {
+    const a = Math.max(0, k * hop - hop / 2 | 0), b = Math.min(n, a + win);
+    let e = 0;
+    for (let c = 0; c < nc; c++) { const d = chs[c]; for (let i = a; i < b; i++) e += d[i] * d[i]; }
+    v[k] = Math.sqrt(e / Math.max(1, (b - a) * nc));
+    if (v[k] < mn) mn = v[k]; if (v[k] > mx) mx = v[k];
+  }
+  const span = mx - mn;
+  for (let k = 0; k < N; k++) v[k] = span > 1e-9 ? (v[k] - mn) / span : 0;
+  r = { v, rate: 100 };
+  AUD_ENV.set(buf, r);
+  return r;
+}
+// Calcula e grava na curva do trecho o volume do áudio ao longo dele (0 a 1)
+function cmAudioApply(audId, smMs) {
+  const list = cmList(), s = list[cm.seg], nx = list[cm.seg + 1];
+  if (!s || !nx) { alert('Crie 2 keyframes deste atributo para usar a curva baseada em áudio.'); return; }
+  const cur = cmEase();
+  const auds = project.tracks.filter(t => t.kind === 'audio');
+  const aud = auds.find(a => a.id === (audId || cur.aud)) || auds[0];
+  if (!aud) { alert('Não há áudio na linha do tempo. Importe um áudio na aba Cena primeiro.'); return; }
+  const sm = smMs === undefined ? (cur.sm === undefined ? 60 : cur.sm) : smMs;
+  const E = audioEnvelope(aud.buffer), dur = Math.max(0.01, nx.t - s.t);
+  const t0 = (cm.tr.start || 0) + s.t - aud.start;           // início do trecho no tempo do áudio
+  const M = clamp(Math.ceil(dur * 60), 2, 4000), half = sm / 2000, env = new Array(M);
+  const at = t => { const x = t * E.rate; if (x < 0 || x > E.v.length - 1) return 0; const i = Math.min(E.v.length - 2, Math.floor(x)); return E.v.length < 2 ? E.v[0] : E.v[i] + (E.v[i + 1] - E.v[i]) * (x - i); };
+  for (let i = 0; i < M; i++) {
+    const t = t0 + dur * i / (M - 1);
+    let sum = 0, c = 0;
+    if (half > 0.002) { const q = Math.max(1, Math.ceil(half * 2 * E.rate)); for (let j = 0; j <= q; j++) { sum += at(t - half + 2 * half * j / q); c++; } }
+    else { sum = at(t); c = 1; }
+    env[i] = Math.round(sum / c * 1000) / 1000;
+  }
+  cmSetEase({ mode: 'audio', aud: aud.id, sm, env });
+  cmRenderAll(); redrawAll();
+}
 function renderCmParams() {
   const box = $('#cmParams');
   const e = cmEase(), m = e.mode || 'bezier';
@@ -6458,6 +6665,15 @@ function renderCmParams() {
     `<div class="mrow"><label style="width:96px">Direção</label><select id="cpDir" style="flex:1"><option value="in">Entrada (quica e sobe)</option><option value="out">Saída (cai e quica)</option></select></div>`;
   else if (m === 'elastic') h = rg('cpN', 'Oscilações', 1, 12, 1, e.n === undefined ? 4 : e.n, '') + rg('cpD', 'Amortecimento', 0, 10, 0.5, e.d === undefined ? 3 : e.d, '');
   else if (m === 'wiggle') h = rg('cpN', 'Frequência', 1, 40, 1, e.n === undefined ? 14 : e.n, '') + rg('cpA', 'Intensidade', 0, 100, 1, Math.round((e.a === undefined ? 0.25 : e.a) * 100), '%') + rg('cpS', 'Semente', 1, 99, 1, e.s === undefined ? 7 : e.s, '');
+  else if (m === 'audio') {
+    const auds = project.tracks.filter(t => t.kind === 'audio');
+    h = auds.length
+      ? `<div class="mrow"><label style="width:96px">Áudio</label><select id="cpAud" style="flex:1">${auds.map(a => `<option value="${a.id}"${a.id === e.aud ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>` +
+        rg('cpAs', 'Suavização', 0, 500, 10, e.sm === undefined ? 60 : e.sm, ' ms') +
+        `<div class="btns" style="margin-top:0"><button id="cpARe">Recalcular</button></div>`
+      : '<p class="hint">Não há áudio na linha do tempo desta aba. Importe um áudio na aba Cena.</p>';
+    h += '<p class="hint">Sem curva: o valor segue o volume do áudio escolhido durante o trecho. Perto do início da animação = volume mínimo do áudio; perto do fim = volume máximo. Fora do áudio vale o mínimo. Se mover o áudio ou o trecho, clique em Recalcular.</p>';
+  }
   else if (m === 'free') h = `<div class="mrow"><label><input type="checkbox" id="cpSmooth" ${e.smooth === false ? '' : 'checked'}> Suavizar (curva) · desmarcado = retas</label></div>
     <p class="hint">Clique no gráfico para criar um ponto, arraste para mover, duplo clique (ou botão direito) num ponto para apagar. Os pontos amarelos das pontas só sobem e descem. A curva pode ir além de 0 e 1 e voltar.</p>`;
   box.innerHTML = h;
@@ -6471,6 +6687,13 @@ function renderCmParams() {
   bind('cpD', v => cmSetEase({ d: v }), '');
   bind('cpA', v => cmSetEase({ a: v / 100 }), '%');
   bind('cpS', v => cmSetEase({ s: v }), '');
+  if ($('#cpAud')) $('#cpAud').onchange = () => cmAudioApply($('#cpAud').value);
+  if ($('#cpAs')) {
+    const el = $('#cpAs');
+    el.oninput = () => { $('#cpAsV').textContent = el.value + ' ms'; };
+    el.onchange = () => cmAudioApply(undefined, +el.value);
+  }
+  if ($('#cpARe')) $('#cpARe').onclick = () => cmAudioApply();
   if ($('#cpHz')) {
     const hz = $('#cpHz'), cyc = $('#cpN');
     const apply = f => { if (!(f > 0)) return; const n = clamp(Math.round(f * cmSegDur()), 1, 60); cmSetEase({ n }); cyc.value = n; $('#cpNV').textContent = n; drawCurveGraph(); drawTypeThumbs(); redrawAll(); return n; };
@@ -6639,7 +6862,7 @@ function makeCamTrack() { return { id: uid(), kind: 'cam', name: 'Câmera', star
    Preencha url e key (Settings > API Keys do Supabase: chave publishable ou anon). Essa chave é pública por natureza: quem protege
    os dados são as regras (RLS) do arquivo supabase_setup.sql. NUNCA coloque a chave secret ou service_role aqui. */
 const OM_CLOUD = { url: 'https://fondgoivdiskvbcpzsrf.supabase.co', key: 'sb_publishable_-LtiLk3DTsoRYo5XIxJAqw_y7tgRq2h' };
-const CM_MAX = 8 * 1024 * 1024, CM_PAGE = 24, CM_LS = 'om-comunidade-sessao';
+const CM_MAX = 32 * 1024 * 1024, CM_PAGE = 24, CM_LS = 'om-comunidade-sessao';
 const CM = { s: null, me: null, list: [], total: 0, busy: false, loaded: false, mode: 'login', votes: {} };
 const cmOn = () => !!(OM_CLOUD.url && OM_CLOUD.key);
 const cmBase = () => OM_CLOUD.url.replace(/\/+$/, '');
@@ -6754,7 +6977,7 @@ function cmRenderList() {
     const pr = it.profiles || {};
     const au = pr.username ? '@' + pr.username : 'anônimo';
     d.innerHTML = `<div class="th" data-a="open" title="Abrir no editor">${img}</div><div class="inf"><b title="${esc(it.title)}">${esc(it.title)}</b><span>por <button class="au" data-a="prof">${avatarHTML(pr.avatar_path, pr.username)}${esc(au)}</button>${admBadge(pr.is_admin)} · ${esc(when)}</span><span>${cmMB(it.size_bytes || 0)} · ↓ ${it.downloads || 0}</span><span class="d">${esc(it.description || '')}</span></div>` +
-      `<div class="acts"><button class="on" data-a="open">Abrir</button><button data-a="dl">Baixar</button>${voteBtns(it)}${own || (CM.me && CM.me.is_admin) ? '<button class="danger" data-a="del">Excluir</button>' : ''}</div>`;
+      `<div class="acts"><button class="on" data-a="open">Assistir ou abrir</button><button data-a="dl">Baixar</button>${voteBtns(it)}${own || (CM.me && CM.me.is_admin) ? '<button class="danger" data-a="del">Excluir</button>' : ''}</div>`;
     box.appendChild(d);
   });
   $('#cmMore').hidden = CM.list.length >= CM.total;
@@ -6764,7 +6987,7 @@ $('#cmGrid').addEventListener('click', e => {
   if (!b || !c) return;
   const it = CM.list[+c.dataset.i];
   if (!it) return;
-  if (b.dataset.a === 'open') cmOpen(it); else if (b.dataset.a === 'dl') cmDownload(it); else if (b.dataset.a === 'del') cmDelete(it);
+  if (b.dataset.a === 'open') cmPick(it); else if (b.dataset.a === 'dl') cmDownload(it); else if (b.dataset.a === 'del') cmDelete(it);
   else if (b.dataset.a === 'prof') openProfile(it.owner);
   else if (b.dataset.a === 'like') cmVote(it, 1);
   else if (b.dataset.a === 'dislike') cmVote(it, -1);
@@ -6874,6 +7097,7 @@ $('#pbGo').onclick = async () => {
     if (document.querySelector('input[name=pbSrc]:checked').value === 'file') {
       const f = $('#pbFile').files[0];
       if (!f) throw new Error('Escolha o arquivo .omotion.');
+      if (!/\.omotion$/i.test(f.name)) throw new Error('Só é possível publicar arquivos .omotion.');
       const h = await omReadHead(f);
       if (!h) throw new Error('Esse arquivo não é um projeto .omotion (projetos antigos .json precisam ser salvos de novo).');
       blob = f; thumb = h.thumb;
@@ -6882,7 +7106,7 @@ $('#pbGo').onclick = async () => {
       const r = await omEncode();
       blob = r.blob; thumb = r.thumb;
     }
-    if (blob.size > CM_MAX) throw new Error('O arquivo tem ' + cmMB(blob.size) + ' e o limite é 8\u00a0MB.');
+    if (blob.size > CM_MAX) throw new Error('O arquivo tem ' + cmMB(blob.size) + ' e o limite é 32\u00a0MB.');
     const id = crypto.randomUUID(), me = CM.s.user.id, fp = me + '/' + id + '.omotion';
     const tp = thumb ? me + '/' + id + (thumb.type === 'image/webp' ? '.webp' : thumb.type === 'image/png' ? '.png' : '.jpg') : null;
     err.textContent = 'Enviando…';
@@ -8327,8 +8551,8 @@ const LIB_IMGC = new WeakMap(); // imagem -> dataURL já codificado (evita recod
 function libImgSrc(im) { let s = LIB_IMGC.get(im); if (!s) { s = imgToDataURL(im); LIB_IMGC.set(im, s); } return s; }
 function libSerializeParts(ch) {
   return ch.parts.map(p => ({
-    id: p.id, name: p.name, parent: p.parent, x: p.x, y: p.y, pivotX: p.pivotX, pivotY: p.pivotY, rot: p.rot, sx: p.sx, sy: p.sy,
-    z: p.z, minRot: p.minRot, maxRot: p.maxRot, src: libImgSrc(p.img),
+    id: p.id, name: p.name, parent: p.parent, x: p.x, y: p.y, pivotX: p.pivotX, pivotY: p.pivotY, rot: p.rot, sx: p.sx, sy: p.sy, flipX: p.flipX || undefined, flipY: p.flipY || undefined,
+    z: p.z, minRot: p.minRot, maxRot: p.maxRot, shape: p.shape || undefined, src: libImgSrc(p.img),
     poses: (p.poses || []).map(q => ({ id: q.id, name: q.name, ox: q.ox || 0, oy: q.oy || 0, sx: q.sx === undefined ? 1 : q.sx, sy: q.sy === undefined ? 1 : q.sy, src: libImgSrc(q.img) })),
   }));
 }
@@ -8377,7 +8601,7 @@ async function libInflate(rec) {
     const { src, poses, ...rest } = p;
     const pz = [];
     for (const q of (poses || [])) { const { src: qs, ...qr } = q; const qi = await loadImg(qs); LIB_IMGC.set(qi, qs); pz.push({ ...qr, id: uid(), img: qi }); }
-    const im = await loadImg(src); LIB_IMGC.set(im, src);
+    const im = rest.shape ? shapeCanvas(rest.shape) : await loadImg(src); if (!rest.shape) LIB_IMGC.set(im, src);
     parts.push({ ...rest, id: map.get(p.id), parent: p.parent ? (map.get(p.parent) || null) : null, img: im, poses: pz });
   }
   return { id: uid(), name: rec.name, parts, libId: rec.id };
@@ -8568,7 +8792,7 @@ async function objInflate(rec, parentPart, keepPos, ch) {
     const { src, poses, ...rest } = q;
     const pz = [];
     for (const o of (poses || [])) { const { src: os, ...or } = o; const oi = await loadImg(os); LIB_IMGC.set(oi, os); pz.push({ ...or, id: uid(), img: oi }); }
-    const im = await loadImg(src); LIB_IMGC.set(im, src);
+    const im = rest.shape ? shapeCanvas(rest.shape) : await loadImg(src); if (!rest.shape) LIB_IMGC.set(im, src);
     const isRoot = q.id === rootId;
     const np = { ...rest, id: map.get(q.id), parent: isRoot ? (parentPart ? parentPart.id : null) : (map.get(q.parent) || null), img: im, poses: pz, z: zBase + (q.z - zMin) };
     if (isRoot && !keepPos) { np.x = parentPart ? parentPart.img.naturalWidth / 2 : 0; np.y = parentPart ? parentPart.img.naturalHeight / 2 : 0; }
@@ -8627,6 +8851,570 @@ $('#libPickClose').onclick = () => { $('#libPickModal').hidden = true; };
 $('#libPickModal').addEventListener('mousedown', e => { if (e.target.id === 'libPickModal') $('#libPickModal').hidden = true; });
 window.addEventListener('focus', () => { if (!LIB.busy) libLoad(); });
 libLoad();
+
+/* ===== Comunidade: menu "assistir ou abrir no editor" e player da animação ===== */
+// Lê um .omotion sem mexer no projeto aberto: guarda as referências atuais, carrega o arquivo e devolve tudo ao lugar
+async function cmDecodeScene(blob) {
+  const head = await omReadHead(blob);
+  if (!head) throw new Error('o arquivo não é um projeto .omotion');
+  const keep = {
+    chars: project.chars, tracks: project.tracks, presets: project.presets, duration: project.duration, t: project.t,
+    selTrack: ui.selTrack, selPart: ui.selPart, editId: ui.editId, openFolder: ui.openFolder, name: $('#projName').value,
+    lib: { folders: LIB.folders, chars: LIB.chars, cur: LIB.cur },
+  };
+  try {
+    await omApply(blob, head);
+    return { chars: project.chars, tracks: project.tracks, presets: project.presets, duration: project.duration, _fits: {} };
+  } finally {
+    project.chars = keep.chars; project.tracks = keep.tracks; project.presets = keep.presets;
+    project.duration = keep.duration; project.t = keep.t;
+    ui.selTrack = keep.selTrack; ui.selPart = keep.selPart; ui.editId = keep.editId; ui.openFolder = keep.openFolder;
+    $('#projName').value = keep.name;
+    LIB.folders = keep.lib.folders; LIB.chars = keep.lib.chars; LIB.cur = keep.lib.cur;
+  }
+}
+
+function cmPick(it) {
+  $('#cpTitle').textContent = it.title || 'Projeto';
+  $('#cpWatch').onclick = () => { $('#cmPick').hidden = true; cmWatch(it); };
+  $('#cpEdit').onclick = () => { $('#cmPick').hidden = true; cmOpen(it); };
+  $('#cpCancel').onclick = () => { $('#cmPick').hidden = true; };
+  $('#cmPick').hidden = false;
+}
+
+const CW = { raf: 0, t0: 0, pos: 0, srcs: [], snap: null, playing: false, tok: 0 };
+
+// Desenha a animação no instante t, com o mesmo enquadramento da exportação
+function cmDrawAt(ctx, s, t, W, H) {
+  const keep = { chars: project.chars, tracks: project.tracks, presets: project.presets, duration: project.duration };
+  project.chars = s.chars; project.tracks = s.tracks; project.presets = s.presets; project.duration = s.duration;
+  try {
+    let T;
+    if (camHasKeys()) T = camMatrix(camAt(t), W, H);
+    else {
+      const k = W + 'x' + H;
+      if (!s._fits[k]) s._fits[k] = fitMatrixFor(0, s.duration, W, H) || [1, 0, 0, 1, W / 2, H / 2];
+      T = s._fits[k];
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#111318';
+    ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(T[0], T[1], T[2], T[3], T[4], T[5]);
+    drawSceneCore(ctx, t, { editor: false });
+  } finally { Object.assign(project, keep); }
+}
+
+function cmWatchResize() {
+  const cv = $('#cwCanvas'), box = cv.parentElement, r = box.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const A = sceneVp.W > 1 && sceneVp.H > 1 ? sceneVp.W / sceneVp.H : 16 / 9;
+  let w = r.width, h = w / A;
+  if (h > r.height) { h = r.height; w = h * A; }
+  w = Math.floor(w); h = Math.floor(h);
+  const d = window.devicePixelRatio || 1;
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  cv.width = Math.max(2, Math.round(w * d)); cv.height = Math.max(2, Math.round(h * d));
+  if (CW.snap) cmWatchFrame(CW.playing ? performance.now() / 1000 - CW.t0 : CW.pos);
+}
+
+function cmWatchFrame(t) {
+  const cv = $('#cwCanvas');
+  if (!CW.snap || !cv.width) return;
+  cmDrawAt(cv.getContext('2d'), CW.snap, t, cv.width, cv.height);
+  $('#cwTime').textContent = fmtTime(t) + ' / ' + fmtTime(CW.snap.duration);
+}
+
+// Toca o áudio das faixas a partir do instante "from"
+function cmWatchAudio(from) {
+  CW.srcs.forEach(s => { try { s.stop(); } catch (e) {} });
+  CW.srcs = [];
+  const t0 = audioCtx.currentTime;
+  for (const tr of CW.snap.tracks) {
+    if (tr.kind !== 'audio' || !tr.buffer) continue;
+    if (tr.start + tr.buffer.duration <= from) continue;
+    const src = audioCtx.createBufferSource();
+    src.buffer = tr.buffer;
+    const g = audioCtx.createGain();
+    const when = Math.max(0, tr.start - from), offset = Math.max(0, from - tr.start);
+    scheduleGain(g, t0 + when, offset, tr);
+    src.connect(g).connect(audioCtx.destination);
+    src.start(t0 + when, offset);
+    CW.srcs.push(src);
+  }
+}
+
+function cmWatchPlay(from) {
+  if (!CW.snap) return;
+  if (from >= CW.snap.duration - 0.01) from = 0;
+  ensureAudio();
+  cmWatchAudio(from);
+  CW.playing = true;
+  CW.t0 = performance.now() / 1000 - from;
+  $('#cwPlay').textContent = '❚❚';
+  CW.raf = requestAnimationFrame(cmWatchTick);
+}
+function cmWatchTick() {
+  if (!CW.playing) return;
+  const t = performance.now() / 1000 - CW.t0;
+  if (t >= CW.snap.duration) {
+    CW.pos = CW.snap.duration;
+    cmWatchStop();
+    cmWatchFrame(CW.snap.duration);
+    $('#cwPlay').textContent = '↻';
+    return;
+  }
+  CW.pos = t;
+  cmWatchFrame(t);
+  CW.raf = requestAnimationFrame(cmWatchTick);
+}
+function cmWatchStop() {
+  CW.playing = false;
+  cancelAnimationFrame(CW.raf);
+  CW.srcs.forEach(s => { try { s.stop(); } catch (e) {} });
+  CW.srcs = [];
+  $('#cwPlay').textContent = '▶';
+}
+function cmWatchToggle() {
+  if (!CW.snap) return;
+  if (CW.playing) { CW.pos = performance.now() / 1000 - CW.t0; cmWatchStop(); }
+  else cmWatchPlay(CW.pos);
+}
+
+// Carrega o projeto da comunidade só para assistir (não baixa para o projeto aberto e não conta como download)
+async function cmWatch(it) {
+  cmWatchStop();
+  CW.snap = null; CW.pos = 0;
+  const tok = ++CW.tok;
+  $('#cwTitle').textContent = it.title || 'Projeto';
+  $('#cwMsg').textContent = 'Carregando animação…';
+  $('#cwTime').textContent = '';
+  $('#cwPlay').textContent = '▶';
+  $('#cmWatch').hidden = false;
+  cmWatchResize();
+  try {
+    const r = await fetch(cmPub(it.file_path));
+    if (!r.ok) throw new Error('arquivo não encontrado (' + r.status + ')');
+    const snap = await cmDecodeScene(await r.blob());
+    if (tok !== CW.tok) return;
+    CW.snap = snap;
+    $('#cwMsg').textContent = '';
+    cmWatchResize();
+    cmWatchPlay(0);
+  } catch (e) {
+    if (tok === CW.tok) $('#cwMsg').textContent = 'Não consegui carregar: ' + e.message;
+  }
+}
+function cmWatchClose() {
+  CW.tok++;
+  cmWatchStop();
+  CW.snap = null;
+  $('#cmWatch').hidden = true;
+}
+$('#cwPlay').onclick = cmWatchToggle;
+$('#cwClose').onclick = cmWatchClose;
+window.addEventListener('resize', () => { if (!$('#cmWatch').hidden) cmWatchResize(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#cmWatch').hidden) cmWatchClose();
+  if (!$('#cmPick').hidden) $('#cmPick').hidden = true;
+});
+
+/* ===== Lip-sync automático pelo áudio: energia, ruído e vogais (formantes) ===== */
+function lsNorm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+// FFT radix-2 in-place
+function lsFFT(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = i + k, b = a + len / 2;
+        const tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti;
+        re[a] += tr; im[a] += ti;
+        const ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+      }
+    }
+  }
+}
+const LS_N = 1024, LS_HOP_S = 0.01, LS_LIFT = 140;
+// Características de um quadro: energia (RMS), cruzamentos por zero e centroide espectral (brilho do som)
+function lsFrame(x, start, sr, win, re, im) {
+  let e = 0, zc = 0, prev = 0;
+  for (let i = 0; i < LS_N; i++) {
+    const s = start + i < x.length ? x[start + i] : 0;
+    if (i && (s >= 0) !== (prev >= 0)) zc++;
+    prev = s; e += s * s;
+    re[i] = s * win[i]; im[i] = 0;
+  }
+  const rms = Math.sqrt(e / LS_N), zcr = zc / LS_N;
+  lsFFT(re, im);
+  const half = LS_N / 2, bin = sr / LS_N, mag = new Float64Array(half + 1);
+  let num = 0, den = 0;
+  for (let k = 0; k <= half; k++) { mag[k] = Math.hypot(re[k], im[k]) + 1e-9; num += k * bin * mag[k]; den += mag[k]; }
+  const centroid = den ? num / den : 0;
+  // Formantes aproximados: picos do espectro suavizado (~300 Hz) em 250–1000 Hz (F1) e 1000–3000 Hz (F2)
+  const h = Math.max(1, Math.round(150 / bin)), sm = new Float64Array(half + 1);
+  for (let k = 0; k <= half; k++) { let a = 0, c = 0; for (let j = k - h; j <= k + h; j++) if (j >= 0 && j <= half) { a += mag[j]; c++; } sm[k] = a / c; }
+  const peakIn = (f0, f1) => { let bk = Math.round(f0 / bin), bv = -1; for (let k = Math.round(f0 / bin); k <= Math.min(half, Math.round(f1 / bin)); k++) if (sm[k] > bv) { bv = sm[k]; bk = k; } return bk * bin; };
+  const f1 = peakIn(250, 1000);
+  const f2 = peakIn(Math.max(1000, f1 + 300), 3000);
+  return { rms, zcr, centroid, f1, f2 };
+}
+// Analisa o áudio por SÍLABAS e devolve os segmentos de boca: [{t (s no áudio), label}]
+// 1) acha o núcleo de cada sílaba (pico da envoltória de energia da voz);
+// 2) a vogal de cada trecho vem dos formantes F1/F2 (F1 alto = boca aberta "a"; F2 alto = "e"/"i"; F2 baixo = "o"/"u");
+// 3) entre sílabas, se a energia cai bastante, a boca fecha ("m"); se não, ela vai direto para a vogal seguinte;
+// 4) ruído (S, X, CH, F) usa f / l / ch; silêncio fecha a boca.
+// sens 0..100 (50 = padrão): maior = abre com sons mais fracos e fecha menos entre sílabas
+function lsAnalyze(buf, sens = 50) {
+  const kS = (clamp(sens, 0, 100) - 50) / 50;   // -1..1
+  const shift = kS * 0.3, dbShift = kS * 10;
+  const sr = buf.sampleRate, nc = buf.numberOfChannels, len = buf.length;
+  const x = new Float32Array(len);
+  for (let c = 0; c < nc; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) x[i] += d[i] / nc; }
+  const hop = Math.max(1, Math.round(sr * LS_HOP_S));
+  const win = new Float64Array(LS_N);
+  for (let i = 0; i < LS_N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (LS_N - 1));
+  const re = new Float64Array(LS_N), im = new Float64Array(LS_N);
+  const feats = [];
+  let maxDb = -Infinity;
+  for (let s = 0; s < len; s += hop) {
+    const f = lsFrame(x, s, sr, win, re, im);
+    f.t = s / sr; f.db = 20 * Math.log10(f.rms + 1e-9);
+    if (f.db > maxDb) maxDb = f.db;
+    feats.push(f);
+  }
+  const n = feats.length;
+  if (!n) return { segs: [], dur: buf.duration };
+  const sortedAll = feats.map(f => f.db).sort((a, b) => a - b);
+  const floorDb = Math.max(maxDb - 45 - dbShift, sortedAll[Math.floor(n * 0.1)] + 6 - dbShift); // abaixo disso é silêncio
+  const noisy = f => f.zcr > 0.2;
+  const voicedF = f => f.db >= floorDb && !noisy(f);
+  const voiced = feats.filter(voicedF).map(f => f.db).sort((a, b) => a - b);
+  const rank = db => { // 0 = mais fraco, 1 = mais forte entre os quadros com voz
+    let lo = 0, hi = voiced.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (voiced[mid] < db) lo = mid + 1; else hi = mid; }
+    return voiced.length ? lo / voiced.length : 0;
+  };
+  // Envoltória suavizada (média de 5 quadros) só nos quadros com voz
+  const env = feats.map((f, i) => {
+    let a = 0, c = 0;
+    for (let j = i - 2; j <= i + 2; j++) if (j >= 0 && j < n) { a += Math.max(feats[j].db, floorDb - 12); c++; }
+    return a / c;
+  });
+  // Núcleos de sílaba: máximos locais com proeminência mínima, separados por pelo menos ~90 ms
+  const minGap = Math.max(2, Math.round(0.09 / LS_HOP_S));
+  const prom = 3 - kS * 1.5; // dB
+  const peaks = [];
+  for (let i = 1; i < n - 1; i++) {
+    if (!voicedF(feats[i]) || env[i] < env[i - 1] || env[i] <= env[i + 1]) continue;
+    let lo = i;
+    while (lo > 0 && env[lo - 1] <= env[lo] && i - lo < 40) lo--;
+    let hi = i;
+    while (hi < n - 1 && env[hi + 1] <= env[hi] && hi - i < 40) hi++;
+    const vL = env[lo], vR = env[hi];
+    if (env[i] - Math.max(vL, vR) < prom) continue;
+    if (peaks.length && i - peaks[peaks.length - 1] < minGap) {
+      if (env[i] > env[peaks[peaks.length - 1]]) peaks[peaks.length - 1] = i;
+      continue;
+    }
+    peaks.push(i);
+  }
+  // Vogal de cada quadro pelos formantes (mediana em janela para estabilizar)
+  const vowelOf = f => {
+    if (f.f1 > 650) return 'a';
+    if (f.f1 > 440) return f.f2 > 1800 ? 'e' : 'o';
+    return f.f2 > 1950 ? 'i' : 'u';
+  };
+  const med = (arr, i, h) => { const v = []; for (let j = i - h; j <= i + h; j++) if (j >= 0 && j < n) v.push(arr[j]); v.sort((a, b) => a - b); return v[v.length >> 1]; };
+  const F1 = feats.map(f => f.f1), F2 = feats.map(f => f.f2);
+  const vow = feats.map((f, i) => vowelOf({ f1: med(F1, i, 3), f2: med(F2, i, 3) }));
+  // Fecha a boca entre sílabas quando a energia cai bastante
+  const closeFrame = new Uint8Array(n);
+  const dipDb = 9 - kS * 4;
+  for (let k = 0; k + 1 < peaks.length; k++) {
+    const a = peaks[k], b = peaks[k + 1];
+    let mi = a;
+    for (let i = a; i <= b; i++) if (env[i] < env[mi]) mi = i;
+    const lim = Math.min(env[a], env[b]) - dipDb;
+    if (env[mi] <= lim) for (let i = a; i <= b; i++) if (env[i] <= lim + 2) closeFrame[i] = 1;
+  }
+  const raw = feats.map((f, i) => {
+    if (f.db < floorDb) return 'm';                                                    // silêncio
+    if (noisy(f)) return f.centroid > 3800 ? 'l' : f.centroid > 2200 ? 'ch' : 'f';     // ruído: S/T, X/CH, F/V
+    if (closeFrame[i]) return 'm';                                                     // vale entre sílabas
+    let v = vow[i];
+    const r = rank(f.db);
+    // sons fracos abrem menos (mesma vogal, boca mais estreita)
+    if (r < 0.3 - shift) v = v === 'a' ? 'e' : v === 'e' ? 'i' : v === 'o' ? 'u' : v;
+    if (r < 0.12 - shift) return 'm';
+    return v;
+  });
+  // Suavização: mediana de 3 quadros, depois funde trechos curtos (< 55 ms) no anterior
+  const sm = raw.map((_, i) => {
+    const cnt = {};
+    for (let j = i - 1; j <= i + 1; j++) if (j >= 0 && j < n) cnt[raw[j]] = (cnt[raw[j]] || 0) + 1;
+    return Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (a === raw[i] ? -1 : 1))[0];
+  });
+  const segs = [];
+  for (let i = 0; i < n; i++) if (!segs.length || segs[segs.length - 1].label !== sm[i]) segs.push({ t: feats[i].t, label: sm[i] });
+  const out = [];
+  for (let i = 0; i < segs.length; i++) {
+    const end = i + 1 < segs.length ? segs[i + 1].t : buf.duration;
+    if (end - segs[i].t < 0.055 && out.length) continue;
+    if (out.length && out[out.length - 1].label === segs[i].label) continue;
+    out.push(segs[i]);
+  }
+  return { segs: out, dur: buf.duration, syllables: peaks.length };
+}
+// Pose da parte para cada rótulo: pelo nome da pose; vogal sem pose usa a "a"; o resto cai na imagem base
+function lsPoseFor(p, label) {
+  const names = (p.poses || []).map(q => lsNorm(q.name || ''));
+  let i = names.indexOf(label);
+  if (i < 0 && 'aeiou'.includes(label)) i = names.indexOf('a');
+  return i < 0 ? 0 : i + 1;
+}
+// Escreve as trocas da parte a partir do áudio (tempo do projeto), no tempo local do personagem
+function lsApplyAudio(tr, p, aud, segs) {
+  const off = aud.start, end = off + aud.buffer.duration;
+  if (end <= tr.start) return 0;
+  const sw = [];
+  for (const s of segs) {
+    const pt = off + s.t;
+    if (pt < tr.start - 0.001) continue;
+    sw.push({ t: round3(Math.max(0, pt - tr.start)), pose: lsPoseFor(p, s.label) });
+  }
+  const endLt = round3(Math.max(0, end - tr.start));
+  sw.push({ t: endLt, pose: 0 });
+  const winA = Math.max(0, off - tr.start);
+  const keep = (tr.swaps && tr.swaps[p.id] || []).filter(e => e.t < winA - 0.001 || e.t > endLt + 0.001);
+  tr.swaps = { ...(tr.swaps || {}), [p.id]: [...keep, ...sw].sort((a, b) => a.t - b.t) };
+  tr.dur = Math.max(tr.dur || 0, endLt);
+  project.duration = Math.max(project.duration, tr.start + tr.dur);
+  return sw.length - 1;
+}
+
+// Painel de lip-sync embaixo das propriedades da parte, na aba Cena
+function renderScenePartProps() {
+  renderScenePartPropsBase();
+  const box = $('#sPartBox'), cur = curScenePart();
+  if (!box || !cur) return;
+  const { tr, p } = cur;
+  if (!p.poses || !p.poses.length) {
+    box.insertAdjacentHTML('beforeend', '<div class="sec">Lip-sync</div><p class="hint">Esta parte não tem poses. Use o template de boca (aba Personagens) e confira que as poses se chamam m, f, l, ch, a, e, i, o, u.</p>');
+    return;
+  }
+  const auds = project.tracks.filter(t => t.kind === 'audio');
+  if (!auds.length) {
+    box.insertAdjacentHTML('beforeend', '<div class="sec">Lip-sync pelo áudio</div><p class="hint">Não há áudio na cena. Importe um áudio na aba Cena ou envie uma gravação do Estúdio.</p>');
+    return;
+  }
+  const sel = auds.some(a => a.id === ui.lsAud) ? ui.lsAud : auds[0].id;
+  const opts = auds.map(a => `<option value="${a.id}"${a.id === sel ? ' selected' : ''}>${esc(a.name)} · ${a.buffer.duration.toFixed(1)} s</option>`).join('');
+  box.insertAdjacentHTML('beforeend', `
+    <div class="sec">Lip-sync pelo áudio</div>
+    <div class="row"><label class="lb" style="width:84px">Áudio</label><select id="lsAud" style="flex:1">${opts}</select></div>
+    <p class="hint" style="margin:4px 0">Detecta as sílabas pela energia da voz: cada sílaba ganha a vogal que o som tem (a, e, i, o, u, pelos formantes), a boca fecha entre sílabas e no silêncio e usa f, l, ch nos chiados. Começa onde o áudio começa na linha do tempo. É uma aproximação pela intensidade, não reconhece as letras.</p>
+    <div class="row"><label class="lb" style="width:84px">Sensibilidade</label><input type="range" id="lsSens" min="0" max="100" step="1" value="${ui.lsSens == null ? 50 : ui.lsSens}" style="flex:1"><span id="lsSensV" class="muted" style="width:46px;text-align:right">${ui.lsSens == null ? 50 : ui.lsSens}%</span></div>
+    <p class="hint" style="margin:2px 0">Baixa: a boca só abre nos sons mais fortes. Alta: abre até com sons fracos. Depois de mudar, clique em "Analisar e gerar trocas" de novo.</p>
+    <div class="btns"><button id="lsGo" class="on">Analisar e gerar trocas</button><button id="lsClear" class="danger">Apagar trocas desta boca</button></div>
+    <div id="lsMsg" class="muted" style="min-height:1.2em"></div>`);
+  $('#lsAud').onchange = e => { ui.lsAud = e.target.value; };
+  $('#lsSens').addEventListener('input', e => { ui.lsSens = +e.target.value; $('#lsSensV').textContent = e.target.value + '%'; });
+  $('#lsGo').onclick = async () => {
+    const c2 = curScenePart(); if (!c2) return;
+    const aud = project.tracks.find(t => t.id === $('#lsAud').value);
+    if (!aud || !aud.buffer) return;
+    ui.lsAud = aud.id;
+    $('#lsMsg').textContent = 'Analisando o áudio…';
+    await new Promise(r => setTimeout(r, 20));
+    const res = lsAnalyze(aud.buffer, ui.lsSens == null ? 50 : ui.lsSens);
+    const n = lsApplyAudio(c2.tr, c2.p, aud, res.segs);
+    ui.lsSyl = res.syllables;
+    redrawAll();
+    renderScenePartProps();
+    $('#lsMsg').textContent = n ? (ui.lsSyl != null ? ui.lsSyl + ' sílabas detectadas · ' : '') + n + ' trocas geradas de ' + fmtTime(aud.start) + ' a ' + fmtTime(aud.start + aud.buffer.duration) + '.' : 'O áudio não está no tempo do personagem.';
+  };
+  $('#lsClear').onclick = () => {
+    const c2 = curScenePart(); if (!c2) return;
+    if (!confirm('Apagar todas as trocas de pose desta parte neste personagem na cena?')) return;
+    c2.tr.swaps = { ...(c2.tr.swaps || {}), [c2.p.id]: [] };
+    redrawAll(); renderScenePartProps();
+  };
+}
+
+// Template de boca: poses com nomes de sílaba (m, f, l, ch, a, e, i, o, u) já desenhadas como molde
+const MOUTH_POSES = [
+  ['m', 'M, B, P (boca fechada)'], ['f', 'F, V (dentes sobre o lábio)'], ['l', 'L, T, D, N, R, S, Z (dentes)'],
+  ['ch', 'CH, J, X (boca estreita)'], ['a', 'vogal A'], ['e', 'vogal E'], ['i', 'vogal I'], ['o', 'vogal O'], ['u', 'vogal U'],
+];
+function mouthDraw(ctx, kind, cx, cy) {
+  const lip = '#8e3044', dark = '#3a0e18', teeth = '#f4f1e8', tongue = '#b5485a';
+  const oval = (rx, ry, fill) => { ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
+  ctx.save();
+  ctx.lineCap = 'round';
+  switch (kind) {
+    case 'm': ctx.strokeStyle = lip; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - 34, cy); ctx.quadraticCurveTo(cx, cy + 6, cx + 34, cy); ctx.stroke(); break;
+    case 'f': oval(34, 14, dark); ctx.fillStyle = teeth; ctx.fillRect(cx - 22, cy - 12, 44, 8); ctx.fillStyle = lip; ctx.fillRect(cx - 30, cy + 6, 60, 5); break;
+    case 'l': oval(30, 20, dark); ctx.fillStyle = teeth; ctx.fillRect(cx - 20, cy - 16, 40, 7); break;
+    case 'ch': oval(22, 8, dark); break;
+    case 'a': oval(36, 30, dark); oval(20, 10, tongue); break;
+    case 'e': oval(40, 20, dark); ctx.fillStyle = teeth; ctx.fillRect(cx - 24, cy - 16, 48, 5); break;
+    case 'i': oval(40, 9, dark); break;
+    case 'o': oval(24, 28, dark); oval(12, 8, tongue); break;
+    case 'u': oval(16, 14, dark); break;
+  }
+  ctx.restore();
+}
+function mouthDataURL(kind) {
+  const cv = document.createElement('canvas'); cv.width = 120; cv.height = 100;
+  mouthDraw(cv.getContext('2d'), kind, 60, 50);
+  return cv.toDataURL('image/png');
+}
+async function mouthTemplateCreate() {
+  // Personagem da biblioteca (com uma parte "Boca" e as 9 poses por sílaba): abre no editor como qualquer personagem
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 150;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#2b2f3b'; g.fillRect(0, 0, 160, 150);
+  MOUTH_POSES.forEach(([k], i) => {
+    g.save(); g.translate(27 + (i % 3) * 53, 25 + Math.floor(i / 3) * 50); g.scale(0.55, 0.55); mouthDraw(g, k, 0, 0); g.restore();
+  });
+  let name = 'Boca (template)', n = 2;
+  while (LIB.chars.some(r => r.name === name)) name = 'Boca (template) ' + n++;
+  const rec = {
+    id: 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    folderId: LIB.cur || null, name, updatedAt: Date.now(), thumb: cv.toDataURL('image/png'),
+    parts: [{
+      id: 'pBoca', name: 'Boca', parent: null, x: 0, y: 0, pivotX: 60, pivotY: 50, rot: 0, sx: 1, sy: 1, z: 0,
+      minRot: -360, maxRot: 360, src: mouthDataURL('m'),
+      poses: MOUTH_POSES.map(([k], i) => ({ id: 'q' + i, name: k, ox: 0, oy: 0, sx: 1, sy: 1, src: mouthDataURL(k) })),
+    }],
+  };
+  LIB.chars.push(rec);
+  LIB.tab = 'lib';
+  libRefreshUI();
+  libToast('Personagem "' + name + '" criado na biblioteca. Use "Usar" para abrir no editor e editar as poses.');
+}
+$('#btnMouthTpl').onclick = mouthTemplateCreate;
+
+/* ===== Separar vocal e instrumental (pelo centro do estéreo) ===== */
+// O vocal costuma ficar no centro da mixagem (L e R iguais). Pelo centro, com filtro de voz (150 Hz a 5 kHz),
+// vocal = centro filtrado; instrumental = original - vocal. Os dois somados dão o áudio original.
+function sepProcess(buf, amt) {
+  // Centro do estéreo (a voz costuma estar ali) + separação harmônico/percussivo (HPSS) no espectrograma:
+  // a voz é harmônica (linhas horizontais), a bateria é percussiva (linhas verticais).
+  const sr = buf.sampleRate, n = buf.length, nc = buf.numberOfChannels;
+  const L = buf.getChannelData(0), R = nc > 1 ? buf.getChannelData(1) : L;
+  const center = new Float32Array(n);
+  let eC = 0, eS = 0;
+  for (let i = 0; i < n; i++) {
+    const c = (L[i] + R[i]) / 2, s = (L[i] - R[i]) / 2;
+    center[i] = c; eC += c * c; eS += s * s;
+  }
+  const mono = nc < 2 || eS < eC * 0.01;
+  const N = 2048, H = 512;
+  const K = Math.min(N / 2, Math.round(5000 * N / sr) + 1);       // só até ~5 kHz: onde mora a voz
+  const F = Math.ceil((n + N) / H) + 1;
+  const win = new Float64Array(N);
+  for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  const Re = new Float32Array(F * K), Im = new Float32Array(F * K), M = new Float32Array(F * K);
+  const re = new Float64Array(N), im = new Float64Array(N);
+  for (let f = 0; f < F; f++) {
+    const st = f * H - N;
+    for (let i = 0; i < N; i++) { const j = st + i; re[i] = (j >= 0 && j < n ? center[j] : 0) * win[i]; im[i] = 0; }
+    lsFFT(re, im);
+    for (let k = 0; k < K; k++) {
+      Re[f * K + k] = re[k]; Im[f * K + k] = im[k];
+      M[f * K + k] = Math.hypot(re[k], im[k]) + 1e-9;
+    }
+  }
+  // medianas: no tempo (harmônico) e na frequência (percussivo)
+  const TH = 8, FH = 8, tmp = new Float32Array(2 * Math.max(TH, FH) + 1);
+  const Hm = new Float32Array(F * K), Pm = new Float32Array(F * K);
+  for (let k = 0; k < K; k++) for (let f = 0; f < F; f++) {
+    let c = 0;
+    for (let j = f - TH; j <= f + TH; j++) if (j >= 0 && j < F) tmp[c++] = M[j * K + k];
+    const s = tmp.subarray(0, c); s.sort(); Hm[f * K + k] = s[c >> 1];
+  }
+  for (let f = 0; f < F; f++) for (let k = 0; k < K; k++) {
+    let c = 0;
+    for (let j = k - FH; j <= k + FH; j++) if (j >= 0 && j < K) tmp[c++] = M[f * K + j];
+    const s = tmp.subarray(0, c); s.sort(); Pm[f * K + k] = s[c >> 1];
+  }
+  // máscara harmônica suave e peso de banda: grave abaixo de ~150 Hz sai (baixo e bumbo)
+  const out = new Float64Array(n), wsum = new Float64Array(n);
+  for (let f = 0; f < F; f++) {
+    for (let k = 0; k < N; k++) { re[k] = 0; im[k] = 0; }
+    for (let k = 0; k < K; k++) {
+      const h = Hm[f * K + k], p = Pm[f * K + k];
+      const fk = k * sr / N;
+      const band = fk < 120 ? 0 : fk < 200 ? (fk - 120) / 80 : 1;
+      const m = (h * h) / (h * h + p * p + 1e-12) * band;
+      re[k] = Re[f * K + k] * m; im[k] = Im[f * K + k] * m;
+    }
+    // espectro simétrico (sinal real) e transformada inversa (conjugado + FFT)
+    for (let k = 1; k < N / 2; k++) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+    for (let k = 0; k < N; k++) im[k] = -im[k];
+    lsFFT(re, im);
+    const st = f * H - N;
+    for (let i = 0; i < N; i++) {
+      const j = st + i;
+      if (j < 0 || j >= n) continue;
+      out[j] += (re[i] / N) * win[i];
+      wsum[j] += win[i] * win[i];
+    }
+  }
+  const vocal = new Float32Array(n);
+  for (let i = 0; i < n; i++) vocal[i] = (wsum[i] > 1e-6 ? out[i] / wsum[i] : 0) * amt;
+  return { vocal, mono };
+}
+function sepBuild(buf, amt) {
+  const { vocal, mono } = sepProcess(buf, amt);
+  const nc = buf.numberOfChannels, n = buf.length, sr = buf.sampleRate;
+  const vb = audioCtx.createBuffer(nc, n, sr), ib = audioCtx.createBuffer(nc, n, sr);
+  for (let c = 0; c < nc; c++) {
+    const src = buf.getChannelData(c);
+    vb.getChannelData(c).set(vocal);
+    const dst = ib.getChannelData(c);
+    for (let i = 0; i < n; i++) dst[i] = src[i] - vocal[i];
+  }
+  return { vb, ib, mono };
+}
+function sepAddTracks(src, vb, ib) {
+  const mk = (name, buf) => ({
+    id: uid(), kind: 'audio', name, buffer: buf, peaks: computePeaks(buf, 2400),
+    start: src.start, vol: src.vol === undefined ? 1 : src.vol, fadeIn: src.fadeIn || 0, fadeOut: src.fadeOut || 0,
+    src: bufToWavURL(buf), trimStart: 0, trimLen: round3(buf.duration),
+  });
+  const a = mk(src.name + ' · vocal', vb), b = mk(src.name + ' · instrumental', ib);
+  const at = project.tracks.indexOf(src);
+  project.tracks.splice(at + 1, 0, a, b);
+  project.duration = Math.max(project.duration, src.start + vb.duration);
+  refreshAll();
+  return [a, b];
+}
+async function sepRun(tr) {
+  const msg = $('#sepMsg');
+  if (!tr.buffer) return;
+  ensureAudio();
+  const amt = clamp((+$('#sepAmt').value || 100) / 100, 0, 1);
+  msg.textContent = 'Separando… (pode levar alguns segundos em músicas longas)';
+  await new Promise(r => setTimeout(r, 20));
+  try {
+    const { vb, ib, mono } = sepBuild(tr.buffer, amt);
+    sepAddTracks(tr, vb, ib);
+    msg.textContent = 'Pronto: "' + tr.name + ' · vocal" e "' + tr.name + ' · instrumental" foram adicionados à linha do tempo.'
+      + (mono ? ' Atenção: o áudio é mono ou quase mono, então a separação pelo centro não funciona bem.' : '');
+  } catch (e) { msg.textContent = 'Não consegui separar: ' + (e && e.message || e); }
+}
 </script>
 </body>
 </html>
